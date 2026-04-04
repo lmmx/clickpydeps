@@ -291,6 +291,7 @@ function drawLegend() {
 function bindControls() {
   const slider = document.getElementById("yearSlider");
   slider.max = data.years.length - 2;
+  state.baseYearIdx = parseInt(slider.value);
 
   function updateYearLabel() {
     document.getElementById("yrDisplay").textContent =
