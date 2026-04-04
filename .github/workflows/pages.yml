@@ -28,7 +28,7 @@ jobs:
         run: uv sync --frozen --no-install-project
 
       - name: Build static site
-        run: uv run python build_static.py
+        run: uv run --no-project python build_static.py
 
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/master'
