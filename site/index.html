@@ -17,17 +17,17 @@
 
 <header>
   <h1>PyPI dependency leaderboard</h1>
-  <p class="subtitle">Which packages does the Python ecosystem actually depend on?</p>
+  <p class="subtitle">Which packages is the Python ecosystem depending on?</p>
   <p class="methodology">
-    Every package on PyPI with 3+ published versions — ignoring the one-off experiments —
-    makes up each of the year's cohorts of packages. For each year we tally their declared dependencies
-    (the <code>requires_dist</code> field on <a
-	    href="https://sql.clickhouse.com?query=V0lUSCBzZXJpb3VzX3BhY2thZ2VzIEFTICgKICAgIC0tIDMrIHB1Ymxpc2hlZCB2ZXJzaW9ucyA9IG5vdCBhIHRocm93YXdheQogICAgU0VMRUNUIG5hbWUKICAgIEZST00gcHlwaS5wcm9qZWN0cwogICAgR1JPVVAgQlkgbmFtZQogICAgSEFWSU5HIGNvdW50KCkgPj0gMwopLAplYXJsaWVzdF9yZWxlYXNlcyBBUyAoCiAgICBTRUxFQ1QgKgogICAgRlJPTSAoCiAgICAgICAgU0VMRUNUICosCiAgICAgICAgICAgICAgIHRvWWVhcih1cGxvYWRfdGltZSkgQVMgY29ob3J0X3llYXIsCiAgICAgICAgICAgICAgIHJvd19udW1iZXIoKSBPVkVSIChQQVJUSVRJT04gQlkgbmFtZSBPUkRFUiBCWSB1cGxvYWRfdGltZSBBU0MpIEFTIHJuCiAgICAgICAgRlJPTSBweXBpLnByb2plY3RzCiAgICAgICAgV0hFUkUgbmFtZSBJTiAoU0VMRUNUIG5hbWUgRlJPTSBzZXJpb3VzX3BhY2thZ2VzKQogICAgKQogICAgV0hFUkUgcm4gPSAxCiAgICAgIEFORCBjb2hvcnRfeWVhciBCRVRXRUVOIDIwMTkgQU5EIDIwMjYKKQpTRUxFQ1QKICAgIGNvaG9ydF95ZWFyLAogICAgbG93ZXIoCiAgICAgICAgc3BsaXRCeUNoYXIoJ34nLCBzcGxpdEJ5Q2hhcignPScsIHNwbGl0QnlDaGFyKCc7Jywgc3BsaXRCeUNoYXIoJyAnLCBzcGxpdEJ5Q2hhcignIScsIHNwbGl0QnlDaGFyKCc-Jywgc3BsaXRCeUNoYXIoJzwnLCBzcGxpdEJ5Q2hhcignWycsIGFycmF5Sm9pbihyZXF1aXJlc19kaXN0KSlbMV0pWzFdKVsxXSlbMV0pWzFdKVsxXSlbMV0pWzFdCiAgICApIEFTIGRlcGVuZGVuY3ksCiAgICBjb3VudCgqKSBBUyBkZXBfY291bnQKRlJPTSBlYXJsaWVzdF9yZWxlYXNlcwpHUk9VUCBCWSBjb2hvcnRfeWVhciwgZGVwZW5kZW5jeQpIQVZJTkcgZGVwX2NvdW50ID49IDUKT1JERVIgQlkgY29ob3J0X3llYXIsIGRlcF9jb3VudCBERVND&chart=eyJ0eXBlIjoibGluZSIsImNvbmZpZyI6eyJ4YXhpcyI6InllYXIiLCJ5YXhpcyI6Ijk5dGhfYXZnX3RlbXAiLCJzZXJpZXMiOiJjb3VudHJ5IiwidGl0bGUiOiJUZW1wZXJhdHVyZSBieSBjb3VudHJ5IGFuZCB5ZWFyIn19">ClickHouse</a>)
-    and the dependencies listed here are either new or move up and down in the year on year
-    rankings. The rankings are computed per cohort year (when a package was first published)
-    to show how the ecosystem's taste shifts over time, and to reflect how packages that were first
-    published in the past tend to keep the same dependencies for consistency, often essentially
-    entering more of a "maintenance mode".
+    Take every package on PyPI with 3+ published versions (not counting one-weekend experiments
+    or abandoned stubs). Group them by the year they shipped their first release. Read
+    their <code>requires_dist</code> and count which libraries do these authors depend
+    on? The result is a year-by-year snapshot of what working Python developers
+    choose in practice. Pull the date slider to watch the ecosystem's taste evolve over the years.
+    <br><br>
+    Data from the public
+    <a href="https://sql.clickhouse.com?query=V0lUSCBzZXJpb3VzX3BhY2thZ2VzIEFTICgKICAgIC0tIDMrIHB1Ymxpc2hlZCB2ZXJzaW9ucyA9IG5vdCBhIHRocm93YXdheQogICAgU0VMRUNUIG5hbWUKICAgIEZST00gcHlwaS5wcm9qZWN0cwogICAgR1JPVVAgQlkgbmFtZQogICAgSEFWSU5HIGNvdW50KCkgPj0gMwopLAplYXJsaWVzdF9yZWxlYXNlcyBBUyAoCiAgICBTRUxFQ1QgKgogICAgRlJPTSAoCiAgICAgICAgU0VMRUNUICosCiAgICAgICAgICAgICAgIHRvWWVhcih1cGxvYWRfdGltZSkgQVMgY29ob3J0X3llYXIsCiAgICAgICAgICAgICAgIHJvd19udW1iZXIoKSBPVkVSIChQQVJUSVRJT04gQlkgbmFtZSBPUkRFUiBCWSB1cGxvYWRfdGltZSBBU0MpIEFTIHJuCiAgICAgICAgRlJPTSBweXBpLnByb2plY3RzCiAgICAgICAgV0hFUkUgbmFtZSBJTiAoU0VMRUNUIG5hbWUgRlJPTSBzZXJpb3VzX3BhY2thZ2VzKQogICAgKQogICAgV0hFUkUgcm4gPSAxCiAgICAgIEFORCBjb2hvcnRfeWVhciBCRVRXRUVOIDIwMTkgQU5EIDIwMjYKKQpTRUxFQ1QKICAgIGNvaG9ydF95ZWFyLAogICAgbG93ZXIoCiAgICAgICAgc3BsaXRCeUNoYXIoJ34nLCBzcGxpdEJ5Q2hhcignPScsIHNwbGl0QnlDaGFyKCc7Jywgc3BsaXRCeUNoYXIoJyAnLCBzcGxpdEJ5Q2hhcignIScsIHNwbGl0QnlDaGFyKCc-Jywgc3BsaXRCeUNoYXIoJzwnLCBzcGxpdEJ5Q2hhcignWycsIGFycmF5Sm9pbihyZXF1aXJlc19kaXN0KSlbMV0pWzFdKVsxXSlbMV0pWzFdKVsxXSlbMV0pWzFdCiAgICApIEFTIGRlcGVuZGVuY3ksCiAgICBjb3VudCgqKSBBUyBkZXBfY291bnQKRlJPTSBlYXJsaWVzdF9yZWxlYXNlcwpHUk9VUCBCWSBjb2hvcnRfeWVhciwgZGVwZW5kZW5jeQpIQVZJTkcgZGVwX2NvdW50ID49IDUKT1JERVIgQlkgY29ob3J0X3llYXIsIGRlcF9jb3VudCBERVND"
+       target="_blank">ClickHouse PyPI dataset</a>.
   </p>
 </header>
 
@@ -40,15 +40,21 @@
   <div class="ctrl-row">
     <span class="ctrl-label">Sort</span>
     <div class="toggle-group" id="sortGroup">
-      <button class="toggle-btn active" data-sort="delta">Delta ↑</button>
+      <button class="toggle-btn active" data-sort="rank">Rank (2026) ↑</button>
       <button class="toggle-btn" data-sort="alpha">A–Z</button>
-      <button class="toggle-btn" data-sort="rank">Rank (2026) ↑</button>
+      <button class="toggle-btn" data-sort="delta">Delta ↑</button>
     </div>
     <span class="ctrl-label">Display</span>
     <div class="toggle-group" id="dispGroup">
       <button class="toggle-btn active" data-disp="cells">Cells</button>
       <button class="toggle-btn" data-disp="text">Text</button>
     </div>
+  </div>
+  <div class="ctrl-row">
+    <label class="ctrl-label" for="displayCount">Show top</label>
+    <input type="range" id="displayCount" min="10" max="5000" value="500" step="10">
+    <span class="yr-display" id="countDisplay">500</span>
+    <span class="ctrl-label count-hint" id="countTotal"></span>
   </div>
 </div>
 

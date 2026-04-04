@@ -4,7 +4,7 @@ from pathlib import Path
 import polars as pl
 
 
-def build(out: Path = Path("site"), top_n: int = 500):
+def build(out: Path = Path("site"), top_n: int = 5000):
     out.mkdir(exist_ok=True)
 
     df = pl.read_csv("pypi_package_deps_by_cohort.csv")

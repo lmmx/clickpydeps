@@ -1,9 +1,9 @@
 :root {
-  --bg: #fcfcfd;
-  --text: #1a1a2e;
-  --muted: #7c8298;
-  --accent: #6366f1;
-  --accent-soft: #eef0ff;
+  --bg: #fffcf7;
+  --text: #2d1b06;
+  --muted: #9a7b5a;
+  --accent: #e86830;
+  --accent-soft: #fff0e6;
   --radius: 14px;
   --radius-sm: 8px;
 }
@@ -16,7 +16,11 @@ body {
   margin: 3rem auto;
   padding: 0 1.5rem;
   color: var(--text);
-  background: var(--bg);
+  background:
+    radial-gradient(ellipse at 15% 0%, hsla(42,100%,88%,0.5), transparent 50%),
+    radial-gradient(ellipse at 85% 5%, hsla(12,100%,92%,0.4), transparent 45%),
+    radial-gradient(ellipse at 50% 100%, hsla(158,60%,90%,0.3), transparent 50%),
+    var(--bg);
 }
 
 header { margin-bottom: 2rem; }
@@ -28,14 +32,8 @@ h1 {
   margin-bottom: 0.35rem;
 }
 
-.subtitle {
-  color: var(--muted);
-  font-size: 1.05rem;
-  margin-bottom: 0.8rem;
-}
-
 .methodology {
-  color: var(--muted);
+  color: #7a5c3a;
   font-size: 0.88rem;
   line-height: 1.7;
   max-width: 720px;
@@ -43,10 +41,23 @@ h1 {
 
 .methodology code {
   font-size: 0.85em;
-  background: var(--accent-soft);
+  background: #fff0e6;
+  color: #c45a1a;
   padding: 0.12em 0.4em;
   border-radius: 4px;
   font-family: "SF Mono", "Fira Code", ui-monospace, monospace;
+}
+
+.methodology a {
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.subtitle {
+  color: #b8895a;
+  font-size: 1.05rem;
+  margin-bottom: 0.8rem;
 }
 
 /* ── Controls ──────────────────────────────── */
@@ -63,8 +74,13 @@ h1 {
 
 .ctrl-label {
   font-size: 13px;
-  color: var(--muted);
+  color: #b8895a;
   font-weight: 500;
+}
+
+.count-hint {
+  font-size: 12px;
+  color: #c9a87a;
 }
 
 .yr-display {
@@ -72,6 +88,11 @@ h1 {
   font-weight: 600;
   font-family: "Space Grotesk", sans-serif;
   min-width: 110px;
+  color: var(--accent);
+}
+
+#countDisplay {
+  min-width: 30px;
 }
 
 input[type="range"] {
@@ -84,7 +105,7 @@ input[type="range"] {
   display: inline-flex;
   border-radius: var(--radius-sm);
   overflow: hidden;
-  border: 1px solid #e0e3ec;
+  border: 1px solid #f0dcc6;
 }
 
 .toggle-btn {
@@ -95,13 +116,13 @@ input[type="range"] {
   background: transparent;
   border: none;
   cursor: pointer;
-  color: var(--muted);
+  color: #b8895a;
   transition: all 0.15s;
   white-space: nowrap;
 }
 
 .toggle-btn:not(:last-child) {
-  border-right: 1px solid #e0e3ec;
+  border-right: 1px solid #f0dcc6;
 }
 
 .toggle-btn.active {
@@ -117,8 +138,44 @@ input[type="range"] {
   align-items: center;
   gap: 10px;
   font-size: 12px;
-  color: var(--muted);
+  color: #b8895a;
   margin-bottom: 18px;
+}
+
+.github-link {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fffdf8;
+  color: #b8895a;
+  box-shadow: 0 2px 12px rgba(180, 120, 40, 0.08);
+  transition: all 0.2s;
+  z-index: 10;
+  text-decoration: none;
+}
+
+.github-link svg { width: 20px; height: 20px; }
+.github-link:hover { transform: translateY(-2px) scale(1.05); color: var(--accent); }
+.github-link::after { display: none; }
+
+.footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  text-align: center;
+  font-size: 0.86rem;
+  color: #b8895a;
+}
+
+.footer a {
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
 }
 
 #legendCanvas {
@@ -188,8 +245,8 @@ input[type="range"] {
   bottom: calc(100% + 8px);
   left: 50%;
   transform: translateX(-50%);
-  background: #fff;
-  border: 1px solid #e0e3ec;
+  background: #fffdf8;
+  border: 1px solid #f0dcc6;
   border-radius: var(--radius-sm);
   padding: 8px 13px;
   font-size: 12px;
@@ -198,13 +255,13 @@ input[type="range"] {
   z-index: 30;
   font-weight: 400;
   color: var(--text);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 20px rgba(180, 120, 40, 0.08);
   line-height: 1.55;
 }
 
 .tip .tip-name { font-weight: 600; }
-.tip .tip-delta-up { color: hsl(150, 55%, 32%); font-weight: 600; }
-.tip .tip-delta-down { color: hsl(12, 70%, 40%); font-weight: 600; }
+.tip .tip-delta-up { color: hsl(155, 65%, 30%); font-weight: 600; }
+.tip .tip-delta-down { color: hsl(355, 75%, 45%); font-weight: 600; }
 
 /* ── GitHub ────────────────────────────────── */
 
@@ -218,9 +275,9 @@ input[type="range"] {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #fff;
-  color: #222;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  background: #fffdf8;
+  color: #b8895a;
+  box-shadow: 0 2px 12px rgba(180, 120, 40, 0.08);
   transition: all 0.2s;
   z-index: 10;
   text-decoration: none;
@@ -230,6 +287,7 @@ input[type="range"] {
 .github-link:hover { transform: translateY(-2px) scale(1.05); color: var(--accent); }
 .github-link::after { display: none; }
 
+
 /* ── Footer ────────────────────────────────── */
 
 .footer {
@@ -237,7 +295,7 @@ input[type="range"] {
   padding-top: 1.5rem;
   text-align: center;
   font-size: 0.86rem;
-  color: var(--muted);
+  color: #b8895a;
 }
 
 .footer a {

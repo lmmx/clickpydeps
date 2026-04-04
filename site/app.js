@@ -6,7 +6,7 @@ import {
 
 let data = null;
 let ranks = {};
-let state = { baseYearIdx: 0, sortMode: "rank", sortAsc: true, dispMode: "cells" };
+let state = { baseYearIdx: 0, sortMode: "rank", sortAsc: true, dispMode: "cells", displayCount: 500 };
 
 // ── Color ──────────────────────────────────────
 //
@@ -17,46 +17,46 @@ let state = { baseYearIdx: 0, sortMode: "rank", sortAsc: true, dispMode: "cells"
 
 function deltaHSL(delta, maxDelta, target) {
   if (delta === null) {
-    return target === "fill" ? "hsl(260,20%,95%)" : "hsl(260,15%,70%)";
+    return target === "fill" ? "hsl(35,40%,94%)" : "hsl(35,30%,62%)";
   }
   if (delta === 0) {
-    return target === "fill" ? "hsl(0,0%,99%)" : "hsl(260,8%,65%)";
+    return target === "fill" ? "hsl(40,100%,98%)" : "hsl(35,25%,55%)";
   }
 
   const t = Math.min(Math.abs(delta) / Math.max(maxDelta, 1), 1);
-  const e = Math.pow(t, 0.4);
+  const e = Math.pow(t, 0.38);
   let h, s, l;
 
   if (delta < 0) {
-    // Lemon (55) → hot pink (345) → bright red (355)
-    h = 55 - e * 60;
+    // Warm peach (35) → hot coral (8) → cherry red (352)
+    h = 35 - e * 43;
     if (h < 0) h += 360;
-    s = 85 + e * 10;
-    l = target === "fill" ? 92 - e * 14 : 55 - e * 12;
+    s = 90 + e * 5;
+    l = target === "fill" ? 90 - e * 12 : 52 - e * 14;
   } else {
-    // Pale mint (170) → vivid emerald (150)
-    h = 170 - e * 20;
-    s = 60 + e * 30;
-    l = target === "fill" ? 91 - e * 18 : 45 - e * 10;
+    // Pale lime (140) → vivid emerald (155)
+    h = 140 + e * 15;
+    s = 55 + e * 35;
+    l = target === "fill" ? 89 - e * 17 : 42 - e * 10;
   }
 
   return `hsl(${Math.round(h)},${Math.round(s)}%,${Math.round(l)}%)`;
 }
 
 function deltaBorder(delta, maxDelta) {
-  if (delta === null) return "hsl(260,12%,88%)";
-  if (delta === 0) return "hsl(0,0%,92%)";
+  if (delta === null) return "hsl(35,30%,86%)";
+  if (delta === 0) return "hsl(40,50%,90%)";
 
   const t = Math.min(Math.abs(delta) / Math.max(maxDelta, 1), 1);
-  const e = Math.pow(t, 0.4);
+  const e = Math.pow(t, 0.38);
 
   if (delta < 0) {
-    let h = 55 - e * 60;
+    let h = 35 - e * 43;
     if (h < 0) h += 360;
-    return `hsl(${Math.round(h)},${Math.round(70 + e * 15)}%,${Math.round(78 - e * 16)}%)`;
+    return `hsl(${Math.round(h)},${Math.round(75 + e * 12)}%,${Math.round(80 - e * 16)}%)`;
   }
-  const h = 170 - e * 20;
-  return `hsl(${Math.round(h)},${Math.round(50 + e * 25)}%,${Math.round(74 - e * 16)}%)`;
+  const h = 140 + e * 15;
+  return `hsl(${Math.round(h)},${Math.round(45 + e * 25)}%,${Math.round(76 - e * 16)}%)`;
 }
 
 // ── Font size for text mode ────────────────────
@@ -147,8 +147,9 @@ function getDelta(name) {
 function render() {
   const viz = document.getElementById("viz");
   const fy = finalYear();
+  const displayPkgs = data.packages.slice(0, state.displayCount);
 
-  const items = data.packages
+  const items = displayPkgs
     .filter(([name]) => ranks[fy]?.[name])
     .map(([name, counts]) => ({
       name,
@@ -327,6 +328,19 @@ function bindControls() {
       render();
     });
   });
+
+  const countInput = document.getElementById("displayCount");
+  const countLabel = document.getElementById("countDisplay");
+  countInput.max = data.packages.length;
+  countLabel.textContent = state.displayCount.toLocaleString();
+
+  countInput.addEventListener("input", () => {
+    state.displayCount = parseInt(countInput.value);
+    countLabel.textContent = state.displayCount.toLocaleString();
+    render();
+  });
+
+  document.getElementById("countTotal").textContent = `of ${data.packages.length.toLocaleString()}`;
 }
 
 function updateSortLabels() {
@@ -338,7 +352,7 @@ function updateSortLabels() {
     if (mode === "alpha") {
       btn.textContent = active ? (state.sortAsc ? "A–Z" : "Z–A") : "A–Z";
     } else {
-      const label = mode === "rank" ? "Rank" : "Delta";
+      const label = mode === "rank" ? "Rank (2026)" : "Delta";
       btn.textContent = active
         ? `${label} ${state.sortAsc ? "↑" : "↓"}`
         : `${label} ↑`;
