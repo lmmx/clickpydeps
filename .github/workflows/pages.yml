@@ -25,7 +25,7 @@ jobs:
           enable-cache: true
 
       - name: Install dependencies
-        run: uv sync --frozen
+        run: uv sync --frozen --no-install-project
 
       - name: Build static site
         run: uv run python build_static.py
