@@ -245,10 +245,11 @@ function renderText(container, items, maxDelta) {
 // ── Tooltip ────────────────────────────────────
 
 function attachTooltip(el, item) {
+  let tip = null;
   el.addEventListener("mouseenter", () => {
     const fromRank = ranks[baseYear()]?.[item.name];
     const d = item.delta;
-    const tip = document.createElement("div");
+    tip = document.createElement("div");
     tip.className = "tip";
 
     let inner = `<span class="tip-name">${item.name}</span><br>`;
@@ -262,11 +263,15 @@ function attachTooltip(el, item) {
     }
     inner += `${item.count.toLocaleString()} dependents`;
     tip.innerHTML = inner;
-    el.appendChild(tip);
+    document.body.appendChild(tip);
+
+    const rect = el.getBoundingClientRect();
+    const tipRect = tip.getBoundingClientRect();
+    tip.style.left = rect.left + rect.width / 2 - tipRect.width / 2 + "px";
+    tip.style.top = rect.top - tipRect.height - 8 + window.scrollY + "px";
   });
   el.addEventListener("mouseleave", () => {
-    const t = el.querySelector(".tip");
-    if (t) t.remove();
+    if (tip) { tip.remove(); tip = null; }
   });
 }
 
