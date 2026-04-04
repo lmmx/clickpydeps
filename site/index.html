@@ -2,47 +2,74 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>PyPI Rank Changes</title>
-
-  <link href="https://unpkg.com/gridjs/dist/theme/mermaid.min.css" rel="stylesheet">
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PyPI Dependency Leaderboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<!-- GitHub corner link -->
-<a
-  href="https://github.com/lmmx/clickpydeps"
-  target="_blank"
-  class="github-link"
-  aria-label="View source on GitHub"
->
-  <!-- Simple GitHub SVG -->
+
+<a href="https://github.com/lmmx/clickpydeps" target="_blank" class="github-link" aria-label="View on GitHub">
   <svg viewBox="0 0 24 24" aria-hidden="true">
     <path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.05-.02-1.9-2.78.62-3.37-1.2-3.37-1.2-.45-1.18-1.1-1.5-1.1-1.5-.9-.63.07-.62.07-.62 1 .07 1.52 1.05 1.52 1.05.88 1.56 2.3 1.11 2.86.85.09-.66.34-1.11.62-1.36-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0112 6.84c.85 0 1.7.12 2.5.36 1.9-1.32 2.74-1.05 2.74-1.05.56 1.4.21 2.44.11 2.7.64.72 1.02 1.64 1.02 2.76 0 3.94-2.34 4.8-4.57 5.06.35.31.66.92.66 1.85 0 1.34-.01 2.42-.01 2.75 0 .27.18.6.69.49A10.03 10.03 0 0022 12.26C22 6.58 17.52 2 12 2z"/>
   </svg>
 </a>
 
-<h1>📈 PyPI Rank Changes</h1>
-<p class="subtitle">
-  Rank shifts from 2020 → 2026 and 2024 → 2026
-</p>
+<header>
+  <h1>PyPI dependency leaderboard</h1>
+  <p class="subtitle">Which packages does the Python ecosystem actually depend on?</p>
+  <p class="methodology">
+    Every package on PyPI with 3+ published versions — ignoring the one-off experiments —
+    makes up each of the year's cohorts of packages. For each year we tally their declared dependencies
+    (the <code>requires_dist</code> field on <a
+	    href="https://sql.clickhouse.com?query=V0lUSCBzZXJpb3VzX3BhY2thZ2VzIEFTICgKICAgIC0tIDMrIHB1Ymxpc2hlZCB2ZXJzaW9ucyA9IG5vdCBhIHRocm93YXdheQogICAgU0VMRUNUIG5hbWUKICAgIEZST00gcHlwaS5wcm9qZWN0cwogICAgR1JPVVAgQlkgbmFtZQogICAgSEFWSU5HIGNvdW50KCkgPj0gMwopLAplYXJsaWVzdF9yZWxlYXNlcyBBUyAoCiAgICBTRUxFQ1QgKgogICAgRlJPTSAoCiAgICAgICAgU0VMRUNUICosCiAgICAgICAgICAgICAgIHRvWWVhcih1cGxvYWRfdGltZSkgQVMgY29ob3J0X3llYXIsCiAgICAgICAgICAgICAgIHJvd19udW1iZXIoKSBPVkVSIChQQVJUSVRJT04gQlkgbmFtZSBPUkRFUiBCWSB1cGxvYWRfdGltZSBBU0MpIEFTIHJuCiAgICAgICAgRlJPTSBweXBpLnByb2plY3RzCiAgICAgICAgV0hFUkUgbmFtZSBJTiAoU0VMRUNUIG5hbWUgRlJPTSBzZXJpb3VzX3BhY2thZ2VzKQogICAgKQogICAgV0hFUkUgcm4gPSAxCiAgICAgIEFORCBjb2hvcnRfeWVhciBCRVRXRUVOIDIwMTkgQU5EIDIwMjYKKQpTRUxFQ1QKICAgIGNvaG9ydF95ZWFyLAogICAgbG93ZXIoCiAgICAgICAgc3BsaXRCeUNoYXIoJ34nLCBzcGxpdEJ5Q2hhcignPScsIHNwbGl0QnlDaGFyKCc7Jywgc3BsaXRCeUNoYXIoJyAnLCBzcGxpdEJ5Q2hhcignIScsIHNwbGl0QnlDaGFyKCc-Jywgc3BsaXRCeUNoYXIoJzwnLCBzcGxpdEJ5Q2hhcignWycsIGFycmF5Sm9pbihyZXF1aXJlc19kaXN0KSlbMV0pWzFdKVsxXSlbMV0pWzFdKVsxXSlbMV0pWzFdCiAgICApIEFTIGRlcGVuZGVuY3ksCiAgICBjb3VudCgqKSBBUyBkZXBfY291bnQKRlJPTSBlYXJsaWVzdF9yZWxlYXNlcwpHUk9VUCBCWSBjb2hvcnRfeWVhciwgZGVwZW5kZW5jeQpIQVZJTkcgZGVwX2NvdW50ID49IDUKT1JERVIgQlkgY29ob3J0X3llYXIsIGRlcF9jb3VudCBERVND&chart=eyJ0eXBlIjoibGluZSIsImNvbmZpZyI6eyJ4YXhpcyI6InllYXIiLCJ5YXhpcyI6Ijk5dGhfYXZnX3RlbXAiLCJzZXJpZXMiOiJjb3VudHJ5IiwidGl0bGUiOiJUZW1wZXJhdHVyZSBieSBjb3VudHJ5IGFuZCB5ZWFyIn19">ClickHouse</a>)
+    and the dependencies listed here are either new or move up and down in the year on year
+    rankings. The rankings are computed per cohort year (when a package was first published)
+    to show how the ecosystem's taste shifts over time, and to reflect how packages that were first
+    published in the past tend to keep the same dependencies for consistency, often essentially
+    entering more of a "maintenance mode".
+  </p>
+</header>
 
-<div id="table"></div>
+<div id="controls">
+  <div class="ctrl-row">
+    <label class="ctrl-label" for="yearSlider">Compare from</label>
+    <input type="range" id="yearSlider" min="0" max="5" value="0" step="1">
+    <span class="yr-display" id="yrDisplay"></span>
+  </div>
+  <div class="ctrl-row">
+    <span class="ctrl-label">Sort</span>
+    <div class="toggle-group" id="sortGroup">
+      <button class="toggle-btn active" data-sort="rank">Rank ↑</button>
+      <button class="toggle-btn" data-sort="alpha">A–Z</button>
+      <button class="toggle-btn" data-sort="delta">Delta ↑</button>
+    </div>
+    <span class="ctrl-label">Display</span>
+    <div class="toggle-group" id="dispGroup">
+      <button class="toggle-btn active" data-disp="cells">Cells</button>
+      <button class="toggle-btn" data-disp="text">Text</button>
+    </div>
+  </div>
+</div>
 
-<script src="https://unpkg.com/gridjs/dist/gridjs.umd.js"></script>
-<script src="app.js"></script>
+<div class="legend-row">
+  <span>Falling</span>
+  <canvas id="legendCanvas" width="240" height="14"></canvas>
+  <span>Rising</span>
+</div>
 
-</body>
+<div id="viz"></div>
+
 <footer class="footer">
   <p>
-    Data derived from
-    <a href="https://pypi.org" target="_blank">PyPI</a>
-    using public datasets via
-    <a href="https://clickhouse.com" target="_blank">ClickHouse</a>.
+    Built from <a href="https://pypi.org" target="_blank">PyPI</a> package metadata
+    via <a href="https://clickhouse.com" target="_blank">ClickHouse</a>.
+    Dependencies normalised (lowercased, version specifiers stripped).
+    Text layout by <a href="https://github.com/chenglou/pretext" target="_blank">Pretext</a>.
   </p>
-  <p>© 2026 Louis Maddox</p>
+  <p>&copy; 2026 Louis Maddox</p>
 </footer>
+
+<script type="module" src="app.js"></script>
+</body>
 </html>

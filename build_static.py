@@ -4,51 +4,37 @@ from pathlib import Path
 import polars as pl
 
 
-def build(out: Path = Path("site")):
+def build(out: Path = Path("site"), top_n: int = 500):
     out.mkdir(exist_ok=True)
 
-    df_20 = pl.read_csv("rank_change_2020_to_2026.csv")
-    df_24 = pl.read_csv("rank_change_2024_to_2026.csv")
+    df = pl.read_csv("pypi_package_deps_by_cohort.csv")
+    df = df.with_columns(pl.col("dep_count").cast(pl.Int64))
 
-    # rename for sanity
-    df_20 = df_20.rename(
-        {
-            "dependency_clean": "name",
-            "rank_change_2020_to_2026": "delta_20_26",
-        }
-    )
+    years = sorted(df["cohort_year"].unique().to_list())
+    final_year = max(years)
 
-    df_24 = df_24.rename(
-        {
-            "dependency_clean": "name",
-            "rank_change_2024_to_2026": "delta_24_26",
-        }
-    )
-
-    # join on name
-    df = df_20.join(
-        df_24.select(["name", "rank_2024", "delta_24_26"]),
-        on="name",
-        how="left",
-    )
-
-    # sort by current rank
-    df = df.sort("rank_2026")
-
-    rows = df.select(
-        [
-            "rank_2026",
-            "name",
-            "rank_2020",
-            "rank_2024",
-            "delta_20_26",
-            "delta_24_26",
+    # Build per-package { year: count }
+    pkg_counts: dict[str, dict[int, int]] = {}
+    for row in df.iter_rows(named=True):
+        pkg_counts.setdefault(row["dependency"], {})[row["cohort_year"]] = row[
+            "dep_count"
         ]
-    ).to_dicts()
 
-    (out / "data.json").write_text(json.dumps(rows, separators=(",", ":")))
+    # Rank by final-year count, take top N
+    ranked = sorted(
+        pkg_counts.items(),
+        key=lambda x: x[1].get(final_year, 0),
+        reverse=True,
+    )[:top_n]
 
-    print(f"✓ wrote {len(rows)} rows → {out/'data.json'}")
+    packages = []
+    for name, by_year in ranked:
+        counts = [by_year.get(y, 0) for y in years]
+        packages.append([name, counts])
+
+    data = {"years": years, "packages": packages}
+    (out / "data.json").write_text(json.dumps(data, separators=(",", ":")))
+    print(f"Wrote {len(packages)} packages across {years} → {out / 'data.json'}")
 
 
 if __name__ == "__main__":
