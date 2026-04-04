@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PyPI Rank Changes</title>
+
+  <link href="https://unpkg.com/gridjs/dist/theme/mermaid.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- GitHub corner link -->
+<a
+  href="https://github.com/lmmx/clickpydeps"
+  target="_blank"
+  class="github-link"
+  aria-label="View source on GitHub"
+>
+  <!-- Simple GitHub SVG -->
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.05-.02-1.9-2.78.62-3.37-1.2-3.37-1.2-.45-1.18-1.1-1.5-1.1-1.5-.9-.63.07-.62.07-.62 1 .07 1.52 1.05 1.52 1.05.88 1.56 2.3 1.11 2.86.85.09-.66.34-1.11.62-1.36-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0112 6.84c.85 0 1.7.12 2.5.36 1.9-1.32 2.74-1.05 2.74-1.05.56 1.4.21 2.44.11 2.7.64.72 1.02 1.64 1.02 2.76 0 3.94-2.34 4.8-4.57 5.06.35.31.66.92.66 1.85 0 1.34-.01 2.42-.01 2.75 0 .27.18.6.69.49A10.03 10.03 0 0022 12.26C22 6.58 17.52 2 12 2z"/>
+  </svg>
+</a>
+
+<h1>📈 PyPI Rank Changes</h1>
+<p class="subtitle">
+  Rank shifts from 2020 → 2026 and 2024 → 2026
+</p>
+
+<div id="table"></div>
+
+<script src="https://unpkg.com/gridjs/dist/gridjs.umd.js"></script>
+<script src="app.js"></script>
+
+</body>
+<footer class="footer">
+  <p>
+    Data derived from
+    <a href="https://pypi.org" target="_blank">PyPI</a>
+    using public datasets via
+    <a href="https://clickhouse.com" target="_blank">ClickHouse</a>.
+  </p>
+  <p>© 2026 Louis Maddox</p>
+</footer>
+</html>
